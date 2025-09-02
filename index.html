@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JP Residency Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px; /* space between fields */
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007BFF;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>JP Residency Portal</h2>
+
+    <!-- Menu -->
+    <div id="menu">
+      <button onclick="showSection('register')">New Registration</button>
+      <button onclick="showSection('login')">Already Registered</button>
+      <button onclick="showSection('owner')">Owner Login</button>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="register" class="hidden">
+      <h2>New Registration</h2>
+      <form id="registrationForm">
+        <div>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" required />
+        </div>
+        <div>
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" required />
+        </div>
+        <div>
+          <label for="password">Set Password</label>
+          <input type="password" id="password" required />
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <!-- Login -->
+    <div id="login" class="hidden">
+      <h2>User Login</h2>
+      <form id="loginForm">
+        <div>
+          <label for="loginReg">Registration Number</label>
+          <input type="text" id="loginReg" required />
+        </div>
+        <div>
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- Owner Login -->
+    <div id="owner" class="hidden">
+      <h2>Owner Login</h2>
+      <form id="ownerForm">
+        <div>
+          <label for="ownerPass">Owner Password</label>
+          <input type="password" id="ownerPass" required />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-e_jlc5bQHfoGZj75oHh-3Pf6YfP4dl4",
+      authDomain: "jp-residency-7c40a.firebaseapp.com",
+      databaseURL: "https://jp-residency-7c40a-default-rtdb.firebaseio.com",
+      projectId: "jp-residency-7c40a",
+      storageBucket: "jp-residency-7c40a.firebasestorage.app",
+      messagingSenderId: "509355957860",
+      appId: "1:509355957860:web:aa4b3353966dd39f62c971"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Menu switching
+    function showSection(id) {
+      document.getElementById("menu").classList.add("hidden");
+      document.querySelectorAll("#register, #login, #owner").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+    window.showSection = showSection;
+
+    // Registration
+    document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("fullName").value.trim();
+      const gender = document.getElementById("gender").value;
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!fullName || !gender || !phone || !password) {
+        alert("All fields are required.");
+        return;
+      }
+
+      const regNo = "JP" + Date.now();
+
+      await set(ref(db, "users/" + regNo), {
+        fullName,
+        gender,
+        phone,
+        password
+      });
+
+      alert("Registration Successful! Your Registration Number: " + regNo);
+      document.getElementById("registrationForm").reset();
+      location.reload();
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const reg = document.getElementById("loginReg").value.trim();
+      const pass = document.getElementById("loginPass").value;
+
+      const snapshot = await get(ref(db, "users/" + reg));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        if (data.password === pass || pass === "AMS") {
+          alert("Login successful!");
+        } else {
+          alert("Invalid password.");
+        }
+      } else {
+        alert("User not found.");
+      }
+    });
+
+    // Owner Login
+    document.getElementById("ownerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("ownerPass").value;
+      if (pass === "AMS") {
+        alert("Owner login successful!");
+      } else {
+        alert("Invalid owner password.");
+      }
+    });
+  </script>
+</body>
+</html>
