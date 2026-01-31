@@ -2,150 +2,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Future AI Experience</title>
+<title>Future AI Portal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
 }
 
-/* BODY BACKGROUND */
-body {
-  min-height: 100vh;
-  background: linear-gradient(120deg, #05070f, #0a0f2c, #02040f);
-  overflow-x: hidden;
-  color: white;
+body{
+  background:radial-gradient(circle at top,#0b0f2a,#03040c);
+  overflow:hidden;
+  color:white;
 }
 
-/* ANIMATED BACKGROUND GLOW */
-body::before {
-  content: "";
-  position: fixed;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, #00f7ff22, transparent 40%);
-  animation: bgMove 20s infinite linear;
-  z-index: -1;
+/* BACKGROUND ANIMATION */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,#00f7ff22,transparent 40%);
+  animation:bg 18s linear infinite;
+  z-index:-1;
 }
-
-@keyframes bgMove {
-  0% { transform: translate(-10%, -10%); }
-  50% { transform: translate(-30%, -30%); }
-  100% { transform: translate(-10%, -10%); }
+@keyframes bg{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-20%,-20%);}
+  100%{transform:translate(0,0);}
 }
 
 /* PARTICLES */
-.particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #00f7ff;
-  border-radius: 50%;
-  animation: float 12s infinite linear;
-  opacity: 0.4;
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#00f7ff;
+  opacity:.4;
+  animation:float linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
 }
 
-@keyframes float {
-  from { transform: translateY(100vh); }
-  to { transform: translateY(-100vh); }
+/* PAGE SYSTEM */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:1s;
 }
 
-/* HEADER */
-header {
-  text-align: center;
-  padding: 100px 20px;
+.page.active{
+  opacity:1;
+  pointer-events:auto;
 }
 
-header h1 {
-  font-size: 3.5rem;
-  background: linear-gradient(90deg, #00f7ff, #8a7bff);
-  -webkit-background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 20px #00f7ff55;
-  animation: glow 2s infinite alternate;
+/* TEXT */
+h1{
+  font-size:3rem;
+  background:linear-gradient(90deg,#00f7ff,#7a6bff);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 20px #00f7ff88;
 }
 
-@keyframes glow {
-  from { text-shadow: 0 0 10px #00f7ff44; }
-  to { text-shadow: 0 0 25px #00f7ffaa; }
-}
-
-header p {
-  margin-top: 20px;
-  font-size: 1.2rem;
-  opacity: 0.8;
-}
-
-/* SECTION */
-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-  padding: 80px 10%;
-}
-
-/* GLASS CARD */
-.card {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-  border-radius: 18px;
-  padding: 30px;
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: 0.5s;
-  transform: translateY(40px);
-  opacity: 0;
-}
-
-.card.show {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 0 40px #00f7ff44;
-}
-
-.card h2 {
-  margin-bottom: 15px;
-  color: #00f7ff;
-}
-
-.card p {
-  font-size: 0.95rem;
-  opacity: 0.85;
+p{
+  margin-top:15px;
+  opacity:.8;
+  text-align:center;
+  max-width:600px;
 }
 
 /* BUTTON */
-button {
-  margin-top: 20px;
-  padding: 12px 25px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #00f7ff, #6a5cff);
-  color: black;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.4s;
+button{
+  margin-top:30px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#00f7ff,#6a5cff);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.4s;
+}
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #00f7ff;
 }
 
-button:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 20px #00f7ff;
+/* CARD GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  width:80%;
+  margin-top:40px;
 }
 
-/* FOOTER */
-footer {
-  text-align: center;
-  padding: 40px;
-  opacity: 0.6;
-  font-size: 0.9rem;
+.card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  border-radius:18px;
+  padding:25px;
+  transition:.4s;
 }
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 30px #00f7ff44;
+}
+.card h2{color:#00f7ff;margin-bottom:10px;}
 </style>
 </head>
 
@@ -153,7 +129,7 @@ footer {
 
 <!-- PARTICLES -->
 <script>
-for(let i=0;i<80;i++){
+for(let i=0;i<90;i++){
   let p=document.createElement("div");
   p.className="particle";
   p.style.left=Math.random()*100+"%";
@@ -162,46 +138,48 @@ for(let i=0;i<80;i++){
 }
 </script>
 
-<header>
-  <h1>FUTURE AI EXPERIENCE</h1>
-  <p>Where design, motion & imagination meet</p>
-</header>
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>AI SYSTEM ONLINE</h1>
+  <p>Welcome to a multi-layer futuristic interface experience</p>
+  <button onclick="go(2)">ENTER SYSTEM</button>
+</div>
 
-<section>
-  <div class="card">
-    <h2>Neural Design</h2>
-    <p>Inspired by artificial intelligence aesthetics, glowing grids and futuristic depth.</p>
-    <button>Explore</button>
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>AI CORE</h1>
+  <p>Neural intelligence controlling visual motion & logic</p>
+  <div class="grid">
+    <div class="card"><h2>Neural Net</h2><p>Adaptive visual intelligence</p></div>
+    <div class="card"><h2>Vision Core</h2><p>High-speed processing</p></div>
+    <div class="card"><h2>Quantum Sync</h2><p>Future-grade rendering</p></div>
   </div>
+  <button onclick="go(3)">NEXT MODULE</button>
+</div>
 
-  <div class="card">
-    <h2>Motion Physics</h2>
-    <p>Smooth transitions, hover reactions and animated layers without heavy scripts.</p>
-    <button>See Motion</button>
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>TECH LAB</h1>
+  <p>Experimenting with motion, depth and UI physics</p>
+  <div class="grid">
+    <div class="card"><h2>Motion Engine</h2><p>Ultra-smooth animation</p></div>
+    <div class="card"><h2>Glass UI</h2><p>Modern interface layers</p></div>
   </div>
+  <button onclick="go(4)">FINAL ACCESS</button>
+</div>
 
-  <div class="card">
-    <h2>Glass UI</h2>
-    <p>Modern glassmorphism using blur, opacity and neon contrast.</p>
-    <button>Preview</button>
-  </div>
-</section>
-
-<footer>
-  Designed for animation efficiency ⚡ | Expandable into games, portfolios & intros
-</footer>
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h1>ACCESS GRANTED</h1>
+  <p>System fully operational. Experience unlocked.</p>
+  <button onclick="go(1)">RESTART</button>
+</div>
 
 <script>
-/* SCROLL REVEAL */
-const cards = document.querySelectorAll(".card");
-window.addEventListener("scroll", () => {
-  cards.forEach(card => {
-    const rect = card.getBoundingClientRect().top;
-    if(rect < window.innerHeight - 100){
-      card.classList.add("show");
-    }
-  });
-});
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
 </script>
 
 </body>
